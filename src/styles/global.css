@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #07080a;
+    --bg-surface: #0c0e14;
+    --bg-surface-elevated: #11141c;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --border-highlight: rgba(255, 255, 255, 0.12);
+    --brand-amber: #f59e0b;
+    --brand-gold: #facc15;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    background-color: var(--bg-primary);
+  }
+
+  body {
+    background-color: #07080a;
+    color: #e4e4e7;
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Accessible focus states across all interactive elements */
+  :focus-visible {
+    outline: 2px solid var(--brand-amber);
+    outline-offset: 2px;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.03em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Subtle Technical Grid - authentic engineer workbench */
+.bg-tech-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.bg-circuit-dots {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(245, 158, 11, 0.12) 1px, transparent 1px);
+}
+
+/* Technical Precision Card (No cheap blur, real bevel materiality) */
+.tech-card {
+  background: #0b0d13;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+    0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  border-radius: 1.25rem;
+  position: relative;
+}
+
+.tech-card-interactive {
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(245, 158, 11, 0.35);
+  box-shadow: 
+    inset 0 1px 0 0 rgba(245, 158, 11, 0.15),
+    0 20px 40px -15px rgba(0, 0, 0, 0.8),
+    0 0 20px -5px rgba(245, 158, 11, 0.12);
+}
+
+/* Tactile Physical Buttons */
+.btn-tactile-primary {
+  background: #f59e0b;
+  color: #090a0f;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35),
+    0 4px 14px 0 rgba(245, 158, 11, 0.25);
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-tactile-primary:hover {
+  background: #fbbf24;
+  box-shadow: 
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45),
+    0 6px 20px 0 rgba(245, 158, 11, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-tactile-primary:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 2px 6px 0 rgba(245, 158, 11, 0.2);
+}
+
+.btn-tactile-secondary {
+  background: #11131a;
+  color: #e4e4e7;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.75rem;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.btn-tactile-secondary:hover {
+  background: #171a24;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-tactile-secondary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Technical Status Pill */
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: #fde68a;
+}
+
+/* Terminal & Code Blocks styling */
+.tech-code-box {
+  background: #06070a;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07080a;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* ==========================================================================
+   UI-MOTION: SNAP SEED (Linear/Vercel/Raycast engineering vibe)
+   & SCROLL-EXPERIENCE ANIMATIONS (GPU-accelerated, 60/120fps)
+   ========================================================================== */
+
+:root {
+  /* Snap timing & physics tokens */
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-snap-fast: 160ms;
+  --duration-snap-normal: 240ms;
+  --duration-snap-reveal: 450ms;
+}
+
+/* Scroll Progress Bar at very top of viewport */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* 1. Hero Reveal Blur Animation (Focus-pull entrance) */
+@keyframes snap-reveal-blur {
+  0% {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+  }
+}
+
+.animate-snap-hero {
+  animation: snap-reveal-blur var(--duration-snap-reveal) var(--ease-snap) both;
+}
+
+.animate-snap-delay-1 {
+  animation-delay: 80ms;
+}
+
+.animate-snap-delay-2 {
+  animation-delay: 160ms;
+}
+
+.animate-snap-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* 2. Scroll-driven Reveal (Intersection Observer & Scroll Experience) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition: 
+    opacity 0.45s var(--ease-snap),
+    transform 0.45s var(--ease-snap),
+    filter 0.45s var(--ease-snap);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger delays for grid items */
+.stagger-1 { transition-delay: 40ms; }
+.stagger-2 { transition-delay: 90ms; }
+.stagger-3 { transition-delay: 140ms; }
+.stagger-4 { transition-delay: 190ms; }
+
+/* 3. Snap Micro-interactions for buttons & cards */
+.btn-snap {
+  transition: transform var(--duration-snap-fast) var(--ease-snap),
+              box-shadow var(--duration-snap-fast) var(--ease-snap),
+              background var(--duration-snap-fast) var(--ease-snap);
+}
+
+.btn-snap:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn-snap:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+/* 4. Subtle Shimmer Effect for Technical Highlights */
+@keyframes snap-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.tech-shimmer {
+  background: linear-gradient(
+    90deg, 
+    rgba(255, 255, 255, 0) 0%, 
+    rgba(245, 158, 11, 0.12) 50%, 
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: snap-shimmer 3.5s infinite;
+}
+
+/* 5. Accessibility: Strict Prefers-Reduced-Motion Handling */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  #scroll-progress-bar {
+    display: none !important;
+  }
+}
