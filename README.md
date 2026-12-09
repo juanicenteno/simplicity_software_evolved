@@ -1,43 +1,38 @@
-# Astro Starter Kit: Minimal
+# Simplicity
+
+Web comercial de Juan Ignacio Centeno para hoteles, lodges y complejos de departamentos: casos reales, soluciones y contacto por WhatsApp.
+
+Astro 7 · React (solo el formulario) · Tailwind 4 · lucide-react.
+
+## Desarrollo
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+cp .env.example .env   # y completar la clave de Web3Forms
+npm run dev            # http://localhost:4322
+npm run build          # genera dist/
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Dónde se edita cada cosa
 
-## 🚀 Project Structure
+| Qué | Dónde |
+|---|---|
+| Número de WhatsApp, mail y enlace al portfolio | `src/data/site.ts` |
+| Casos y sus capturas | `src/data/casos.ts` y `src/assets/casos/` |
+| Textos de la home (problemas, soluciones, pasos) | `src/pages/index.astro` |
+| Encabezado, pie y metadatos | `src/layouts/Layout.astro` |
+| Colores y estilos base | `src/styles/global.css` |
+| Formulario de contacto | `src/components/ContactForm.tsx` |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Antes de publicar
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+- Completar `WHATSAPP_NUMBER` en `src/data/site.ts`.
+- Definir `site` en `astro.config.mjs` con el dominio final.
+- Cargar `PUBLIC_WEB3FORMS_ACCESS_KEY` como variable de entorno en el hosting.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Reglas de contenido
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- Capturas de sistemas internos: solo con datos de ejemplo, nunca de huéspedes reales.
+- Ninguna métrica sin medirla antes y con fecha.
+- Más contexto en `CLAUDE.md`.
