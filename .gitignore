@@ -1,24 +1,43 @@
 # build output
 dist/
-# generated types
+
+# generated types and caches
 .astro/
+.vercel/
+.netlify/
 
 # dependencies
 node_modules/
 
 # logs
+*.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 
-
-# environment variables
+# variables de entorno (las claves van en el hosting; la plantilla es .env.example)
 .env
-.env.production
+.env.*
+!.env.example
 
-# macOS-specific files
+# sistema operativo
 .DS_Store
+Thumbs.db
+desktop.ini
 
-# jetbrains setting folder
+# editores
 .idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# contexto de trabajo con Claude Code (queda solo en tu máquina)
+CLAUDE.md
+.claude/settings.local.json
+
+# configuraciones de servidor de otros proyectos (ej. Nginx de ayresdorados.com)
+/ayresdorados.com
+
+# archivos temporales
+*.tmp
+.cache/
