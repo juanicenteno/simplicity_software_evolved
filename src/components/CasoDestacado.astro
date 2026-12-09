@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import { Check, ArrowUpRight, MapPin } from 'lucide-react';
+import type { Caso } from '../data/casos';
+
+interface Props {
+  caso: Caso;
+  invertido?: boolean;
+}
+
+const { caso, invertido = false } = Astro.props;
+---
+
+<article class="grid items-start gap-10 lg:grid-cols-12" data-galeria>
+  <div class:list={['lg:col-span-7', invertido && 'lg:order-2']}>
+    <div class="marco">
+      <div class="marco-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+      {caso.imagenes.map((img, i) => (
+        <figure data-panel={i} hidden={i !== 0} class="relative">
+          <Image
+            src={img.src}
+            alt={img.alt}
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 1024px) 680px, 100vw"
+            class="block h-auto w-full"
+          />
+          {img.ejemplo && (
+            <figcaption class="absolute right-3 bottom-3 rounded-full bg-tinta/80 px-3 py-1 text-xs font-medium text-white">
+              Datos de ejemplo
+            </figcaption>
+          )}
+        </figure>
+      ))}
+    </div>
+    {caso.imagenes.length > 1 && (
+      <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label={`Capturas de ${caso.cliente}`}>
+        {caso.imagenes.map((img, i) => (
+          <button
+            type="button"
+            data-tab={i}
+            aria-pressed={i === 0 ? 'true' : 'false'}
+            class="rounded-full border border-linea bg-white px-4 py-1.5 text-sm font-medium text-tinta-suave transition-colors hover:border-arena-300 aria-pressed:border-pino-700 aria-pressed:bg-pino-700 aria-pressed:text-white"
+          >
+            {img.caption}
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class:list={['lg:col-span-5', invertido && 'lg:order-1']}>
+    <p class="etiqueta">{caso.queEs}</p>
+    <h3 class="mt-4 text-3xl font-semibold text-tinta">{caso.cliente}</h3>
+    {caso.lugar && (
+      <p class="mt-2 flex items-center gap-1.5 text-sm text-tinta-suave">
+        <MapPin className="h-4 w-4" aria-hidden="true" />
+        {caso.lugar}
+      </p>
+    )}
+
+    <h4 class="mt-6 text-sm font-bold tracking-wide text-arena-700 uppercase">El problema</h4>
+    <p class="mt-2 leading-relaxed text-tinta-suave">{caso.problema}</p>
+
+    <h4 class="mt-6 text-sm font-bold tracking-wide text-arena-700 uppercase">Qué hicimos</h4>
+    <ul class="mt-3 space-y-2.5">
+      {caso.solucion.map((item) => (
+        <li class="flex gap-2.5 text-[0.95rem] leading-snug text-tinta">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-pino-500" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+
+    {caso.resultado && (
+      <p class="mt-6 rounded-2xl border-l-4 border-pino-500 bg-pino-50 px-5 py-4 font-medium text-pino-900">
+        {caso.resultado}
+      </p>
+    )}
+
+    {caso.link && (
+      <a href={caso.link.href} target="_blank" rel="noopener noreferrer" class="btn btn-secundario mt-6">
+        {caso.link.label}
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+    )}
+  </div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-galeria]').forEach((galeria) => {
+    const tabs = galeria.querySelectorAll<HTMLButtonElement>('[data-tab]');
+    const panels = galeria.querySelectorAll<HTMLElement>('[data-panel]');
+    // Precarga las capturas ocultas cuando el visitante se acerca a las pestañas.
+    const precargar = () =>
+      galeria.querySelectorAll<HTMLImageElement>('[data-panel] img').forEach((img) => (img.loading = 'eager'));
+    galeria.addEventListener('pointerenter', precargar, { once: true });
+    galeria.addEventListener('focusin', precargar, { once: true });
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+        panels.forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.tab));
+      });
+    });
+  });
+</script>

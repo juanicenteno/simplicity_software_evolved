@@ -1,624 +1,287 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import { ProjectExplorer } from '../components/ProjectExplorer';
+import CasoDestacado from '../components/CasoDestacado.astro';
+import CasoCard from '../components/CasoCard.astro';
 import { ContactForm } from '../components/ContactForm';
-import { projectsData } from '../data/projects';
-import { 
-  ArrowRight, 
-  Sparkles, 
-  Zap, 
-  Check, 
-  MessageSquare,
-  Workflow,
-  Laptop,
-  Bot,
-  Server,
-  Code2,
-  GraduationCap,
-  Mail,
-  ExternalLink,
-  MapPin,
-  ShieldCheck,
-  Layers,
-  Activity,
-  Gauge,
+import { casosDestacados, casos } from '../data/casos';
+import { waLink, PORTFOLIO_URL } from '../data/site';
+import heroImg from '../assets/casos/pn_plano.png';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  MessageCircle,
+  CalendarX2,
+  Sheet,
+  Percent,
+  Wallet,
+  Globe,
+  LayoutGrid,
+  BellRing,
   FileText,
-  Database,
-  Terminal,
-  Cpu
+  Search,
+  Hammer,
+  LifeBuoy,
 } from 'lucide-react';
+
+const problemas = [
+  {
+    icon: CalendarX2,
+    titulo: 'Una habitación vendida dos veces',
+    texto: 'Las reservas entran por las plataformas, por WhatsApp y por teléfono, y nadie ve todo junto hasta que llega el huésped.',
+  },
+  {
+    icon: Sheet,
+    titulo: 'La recepción cruzando planillas a mano',
+    texto: 'Horas pasando reservas de un lado a otro, con errores de tipeo y cargas duplicadas.',
+  },
+  {
+    icon: Percent,
+    titulo: 'Comisiones en reservas que podían ser directas',
+    texto: 'El huésped te encuentra en Google, pero termina reservando por una plataforma que te cobra comisión.',
+  },
+  {
+    icon: Wallet,
+    titulo: 'No saber cuánto cobrarle al que llega',
+    texto: 'Señas, pagos parciales y saldos repartidos entre mensajes, papeles y planillas.',
+  },
+];
+
+const soluciones = [
+  {
+    icon: Globe,
+    titulo: 'Web con reservas directas',
+    texto: 'Tu web propia, rápida en el celular, con un buscador de fechas que lleva al motor de reservas que ya usás. O, si preferís, la consulta llega a tu WhatsApp con las fechas ya escritas.',
+    puntos: ['En español, inglés y portugués', 'Fotos, tarifas y ubicación claras', 'Conectada al motor de reservas que ya tenés'],
+    casos: 'Ayres de Calafate · Ayres Dorados · Punta Norte',
+  },
+  {
+    icon: LayoutGrid,
+    titulo: 'Sistema de reservas propio',
+    texto: 'Todas tus unidades y fechas en una sola pantalla. El sistema no deja cargar dos reservas en el mismo lugar.',
+    puntos: ['Señas, pagos parciales y saldos', 'Cuentas de empresas y grupos', 'Exporta a Excel y PDF'],
+    casos: 'Punta Norte Deptos',
+  },
+  {
+    icon: BellRing,
+    titulo: 'Control de sobreventas',
+    texto: 'Un bot compara cada hora lo que vendiste en las plataformas con la grilla de tu recepción, completa lo que falta y te avisa si algo no cierra.',
+    puntos: ['Avisos con sonido en la compu de la recepción', 'Nunca borra nada de tu grilla', 'Resumen diario por mail'],
+    casos: 'Ayres Dorados',
+  },
+  {
+    icon: FileText,
+    titulo: 'Vouchers y fichas de cobro',
+    texto: 'Una ficha por huésped con lo que ya pagó y lo que tiene que pagar al llegar, en PDF y en un clic. Sin hacer cuentas a mano.',
+    puntos: ['Señas y pagos parciales ya descontados', 'Con los datos de tu alojamiento', 'Listos para imprimir o mandar por WhatsApp'],
+    casos: 'Ayres Dorados',
+  },
+];
+
+const pasos = [
+  {
+    icon: Search,
+    titulo: 'Diagnóstico',
+    texto: 'Charlamos por WhatsApp o videollamada. Me contás cómo entran hoy tus reservas y dónde se pierde tiempo. Te digo qué haría y cuánto cuesta.',
+  },
+  {
+    icon: Hammer,
+    titulo: 'Diseño y desarrollo',
+    texto: 'Te muestro avances que podés probar desde el celular. Ajustamos sobre la marcha con lo que te diga la recepción.',
+  },
+  {
+    icon: LifeBuoy,
+    titulo: 'Puesta en marcha y soporte',
+    texto: 'Lo dejo funcionando, le explico a tu equipo cómo usarlo y sigo disponible por WhatsApp para lo que haga falta.',
+  },
+];
 ---
 
-<Layout title="Simplicity Software | Ingeniería de Software, IA y Alto Rendimiento">
-  
-  <!-- HERO SECTION: Authentic Technical Engineering Workbench -->
-  <section class="relative pt-24 pb-20 md:pt-36 md:pb-28 overflow-hidden">
-    
-    <div class="max-w-6xl mx-auto px-6 flex flex-col items-center text-center relative z-10">
-      
-      <!-- Operational Status Badge -->
-      <div class="animate-snap-hero inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-mono bg-[#0e1118] border border-zinc-800/90 text-zinc-300 mb-8 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="text-zinc-400">ESTADO:</span>
-        <span class="text-amber-400 font-semibold">DISPONIBLE PARA PROYECTOS</span>
-        <span class="text-zinc-600">|</span>
-        <span class="text-zinc-400">ARGENTINA & REMOTO</span>
+<Layout>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-14 pb-20 md:pt-20 lg:grid-cols-12">
+      <div class="lg:col-span-6">
+        <p class="etiqueta">Para hoteles, lodges y complejos de departamentos</p>
+        <h1 class="mt-5 text-4xl leading-[1.08] font-semibold text-tinta sm:text-5xl lg:text-[3.4rem]">
+          Que no se te venda una habitación dos veces.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-tinta-suave">
+          Hago webs con reservas directas y sistemas que ordenan la recepción: ocupación en una sola pantalla, avisos de sobreventa y lo que debe cada huésped, al día.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn btn-primario">
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            Escribime por WhatsApp
+          </a>
+          <a href="#casos" class="btn btn-secundario">
+            Ver casos reales
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
+        </div>
+        <p class="mt-6 text-sm text-tinta-suave">
+          Funcionando hoy en Punta Norte Deptos, Ayres Dorados y Ayres de Calafate.
+        </p>
       </div>
 
-      <!-- Headline: Clear, authentic authority (No AI fluff) -->
-      <h1 class="animate-snap-hero animate-snap-delay-1 text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl leading-[1.06]">
-        Desarrollo web rápido, sistemas a medida y <span class="text-amber-400">cero burocracia</span>.
-      </h1>
+      <div class="lg:col-span-6">
+        <figure class="marco relative">
+          <div class="marco-barra" aria-hidden="true"><span></span><span></span><span></span></div>
+          <Image
+            src={heroImg}
+            alt="Plano de ocupación: cada departamento con sus reservas día por día"
+            widths={[640, 960, 1440]}
+            sizes="(min-width: 1024px) 560px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="block h-auto w-full"
+          />
+          <figcaption class="absolute right-3 bottom-3 rounded-full bg-tinta/80 px-3 py-1 text-xs font-medium text-white">
+            Plano de ocupación de Punta Norte · datos de ejemplo
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-      <p class="animate-snap-hero animate-snap-delay-2 mt-6 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed font-normal">
-        Creo sitios web que cargan al instante, automatizaciones prácticas para tu negocio y software interno sin capas intermedias. Hablás y trabajás directamente con quien escribe el código.
-      </p>
+  <!-- PROBLEMAS -->
+  <section id="problemas" class="border-t border-linea bg-white py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-semibold text-tinta sm:text-4xl">¿Te pasa alguna de estas?</h2>
+        <p class="mt-3 text-lg text-tinta-suave">Son los problemas que encontré en los alojamientos con los que trabajo.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2">
+        {problemas.map(({ icon: Icon, titulo, texto }) => (
+          <div class="rounded-2xl border border-linea bg-crema p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-arena-100 text-arena-700">
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-tinta">{titulo}</h3>
+            <p class="mt-2 leading-relaxed text-tinta-suave">{texto}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-      <!-- Tactile Action Group -->
-      <div class="animate-snap-hero animate-snap-delay-3 mt-9 flex flex-col sm:flex-row items-center gap-4 w-full justify-center">
-        <a 
-          href="#proyectos" 
-          class="w-full sm:w-auto btn-tactile-primary btn-snap px-7 py-3.5 flex items-center justify-center gap-2 text-sm"
-        >
-          <span>Ver proyectos y demos</span>
-          <ArrowRight className="w-4 h-4" />
+  <!-- SOLUCIONES -->
+  <section id="soluciones" class="border-t border-linea py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-semibold text-tinta sm:text-4xl">Qué puedo hacer por tu alojamiento</h2>
+        <p class="mt-3 text-lg text-tinta-suave">
+          Cuatro soluciones que se pueden usar por separado o juntas. Se adaptan a cómo ya trabaja tu recepción, sin obligarte a cambiar todo.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {soluciones.map(({ icon: Icon, titulo, texto, puntos, casos: enUso }) => (
+          <div class="tarjeta flex flex-col p-7">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-pino-50 text-pino-700">
+              <Icon className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <h3 class="mt-5 text-2xl font-semibold text-tinta">{titulo}</h3>
+            <p class="mt-3 leading-relaxed text-tinta-suave">{texto}</p>
+            <ul class="mt-4 space-y-1.5 text-[0.95rem] text-tinta">
+              {puntos.map((p) => <li class="flex gap-2"><span class="text-pino-500" aria-hidden="true">•</span>{p}</li>)}
+            </ul>
+            <p class="mt-auto pt-6 text-sm text-tinta-suave">
+              <span class="font-semibold text-arena-700">En uso en:</span> {enUso}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CASOS -->
+  <section id="casos" class="border-t border-linea bg-white py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-semibold text-tinta sm:text-4xl">Casos reales</h2>
+        <p class="mt-3 text-lg text-tinta-suave">
+          Alojamientos que hoy trabajan con lo que hice. Las capturas de los sistemas internos usan datos de ejemplo para cuidar a los huéspedes.
+        </p>
+      </div>
+
+      <div class="mt-14 space-y-24">
+        {casosDestacados.map((caso, i) => <CasoDestacado caso={caso} invertido={i % 2 === 1} />)}
+      </div>
+
+      <h3 class="mt-24 text-2xl font-semibold text-tinta">Más webs y herramientas</h3>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {casos.map((caso) => <CasoCard caso={caso} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO TRABAJO -->
+  <section id="como-trabajo" class="border-t border-linea bg-white py-20">
+    <div class="mx-auto max-w-6xl px-5">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl font-semibold text-tinta sm:text-4xl">Cómo trabajo</h2>
+        <p class="mt-3 text-lg text-tinta-suave">Tres pasos, sin vueltas y hablando siempre con la misma persona.</p>
+      </div>
+      <ol class="mt-12 grid gap-6 md:grid-cols-3">
+        {pasos.map(({ icon: Icon, titulo, texto }, i) => (
+          <li class="rounded-2xl border border-linea bg-crema p-7">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-pino-700 font-serif text-lg font-semibold text-white">{i + 1}</span>
+              <Icon className="h-5 w-5 text-arena-700" aria-hidden="true" />
+            </div>
+            <h3 class="mt-5 text-xl font-semibold text-tinta">{titulo}</h3>
+            <p class="mt-2 leading-relaxed text-tinta-suave">{texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- QUIÉN ESTÁ DETRÁS -->
+  <section id="quien" class="border-t border-linea py-20">
+    <div class="mx-auto grid max-w-5xl items-center gap-10 px-5 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <img
+          src="/images/juani.jpg"
+          alt="Juan Ignacio Centeno"
+          width="400"
+          height="500"
+          loading="lazy"
+          class="mx-auto aspect-[4/5] w-full max-w-xs rounded-3xl object-cover object-top shadow-lg"
+        />
+      </div>
+      <div class="md:col-span-8">
+        <h2 class="text-3xl font-semibold text-tinta sm:text-4xl">Quién está detrás</h2>
+        <p class="mt-5 text-lg leading-relaxed text-tinta-suave">
+          Soy Juan Ignacio Centeno, desarrollador. Simplicity soy yo: hablás directo con quien diseña y programa tu web o tu sistema, sin intermediarios.
+        </p>
+        <p class="mt-4 text-lg leading-relaxed text-tinta-suave">
+          Antes de escribir una línea, me siento a entender cómo trabaja tu recepción. Lo que hago tiene que servirle a la persona que atiende el teléfono a las once de la noche, no solo verse bien.
+        </p>
+        <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-1.5 font-semibold text-pino-700 hover:text-pino-900">
+          Ver mi portfolio
+          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
-        <a 
-          href="#contacto" 
-          class="w-full sm:w-auto btn-tactile-secondary btn-snap px-7 py-3.5 flex items-center justify-center gap-2 text-sm"
-        >
-          <MessageSquare className="w-4 h-4 text-zinc-400" />
-          <span>Escribirme</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="border-t border-linea bg-white py-20">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <h2 class="text-3xl font-semibold text-tinta sm:text-4xl">Contame qué te pasa en la recepción</h2>
+        <p class="mt-4 text-lg leading-relaxed text-tinta-suave">
+          La forma más rápida es WhatsApp. Si preferís, dejame tus datos en el formulario y te escribo yo.
+        </p>
+        <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn btn-primario mt-8 w-full sm:w-auto">
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          Escribime por WhatsApp
         </a>
       </div>
-
-      <!-- Technical Benchmark HUD Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-16 w-full text-left">
-        <div class="scroll-reveal stagger-1 p-4 rounded-xl tech-card tech-card-interactive">
-          <div class="flex items-center justify-between text-zinc-500 text-[11px] font-mono mb-1">
-            <span>VELOCIDAD</span>
-            <span class="text-emerald-400 font-semibold">&lt; 0.4s LCP</span>
-          </div>
-          <div class="text-lg font-bold text-white tracking-tight">Carga instantánea</div>
-          <p class="text-[11px] text-zinc-400 mt-1">Astro 5 SSG • HTML estático puro</p>
-        </div>
-
-        <div class="scroll-reveal stagger-2 p-4 rounded-xl tech-card tech-card-interactive">
-          <div class="flex items-center justify-between text-zinc-500 text-[11px] font-mono mb-1">
-            <span>CÓDIGO</span>
-            <span class="text-amber-400 font-semibold">TYPESCRIPT</span>
-          </div>
-          <div class="text-lg font-bold text-white tracking-tight">Tipado estricto</div>
-          <p class="text-[11px] text-zinc-400 mt-1">Código claro y fácil de mantener</p>
-        </div>
-
-        <div class="scroll-reveal stagger-3 p-4 rounded-xl tech-card tech-card-interactive">
-          <div class="flex items-center justify-between text-zinc-500 text-[11px] font-mono mb-1">
-            <span>AUTOMATIZACIÓN</span>
-            <span class="text-amber-400 font-semibold">JSON PURO</span>
-          </div>
-          <div class="text-lg font-bold text-white tracking-tight">IA útil, no humo</div>
-          <p class="text-[11px] text-zinc-400 mt-1">Respuestas estructuradas con validación</p>
-        </div>
-
-        <div class="scroll-reveal stagger-4 p-4 rounded-xl tech-card tech-card-interactive">
-          <div class="flex items-center justify-between text-zinc-500 text-[11px] font-mono mb-1">
-            <span>COMUNICACIÓN</span>
-            <span class="text-emerald-400 font-semibold">DIRECTA</span>
-          </div>
-          <div class="text-lg font-bold text-white tracking-tight">Sin intermediarios</div>
-          <p class="text-[11px] text-zinc-400 mt-1">Trato mano a mano con el desarrollador</p>
-        </div>
+      <div class="tarjeta p-6 sm:p-8 lg:col-span-7">
+        <ContactForm client:visible />
       </div>
-
     </div>
   </section>
-
-  <!-- PROJECTS & CASE STUDIES SECTION -->
-  <section id="proyectos" class="py-24 border-t border-zinc-800/80 relative">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-mono text-amber-400 tracking-wider uppercase mb-2">
-            <span>[01 // CASOS REALES]</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Proyectos reales en producción
-          </h2>
-        </div>
-        <p class="text-zinc-400 text-sm max-w-md">
-          Sistemas funcionando con clientes reales: hotelería, gastronomía y herramientas automatizadas.
-        </p>
-      </div>
-
-      <!-- React Interactive Project Explorer -->
-      <ProjectExplorer client:load projects={projectsData} />
-
-    </div>
-  </section>
-
-  <!-- TECHNICAL CAPABILITIES & ASYMMETRIC BENTO GRID -->
-  <section id="servicios" class="py-24 border-t border-zinc-800/80 bg-[#06070a] relative">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-mono text-amber-400 tracking-wider uppercase mb-2">
-            <span>[02 // QUÉ HAGO]</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Soluciones puntuales para tu negocio
-          </h2>
-        </div>
-        <p class="text-zinc-400 text-sm max-w-md">
-          Desarrollo enfocado en resolver problemas concretos: sitios rápidos, menos tareas manuales y código que no tenés que rehacer al año.
-        </p>
-      </div>
-
-      <!-- Asymmetric Bento Grid (UI/UX Pro Max Standard) -->
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-        
-        <!-- Bento 1: High Performance Web (Large Tile - 7 cols) -->
-        <div class="scroll-reveal stagger-1 md:col-span-7 tech-card tech-card-interactive p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="tech-pill">
-                <Gauge className="w-3.5 h-3.5 text-amber-400" />
-                <span>VELOCIDAD & SEO</span>
-              </span>
-              <span class="text-xs font-mono text-zinc-500">MÉTRICAS REALES</span>
-            </div>
-
-            <h3 class="text-2xl font-bold text-white mb-2">
-              Sitios web que cargan en menos de medio segundo
-            </h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Uso <strong>Astro 5</strong> y <strong>Next.js 15</strong> para entregar HTML liviano y sin peso extra. Tu web abre al instante tanto en el teléfono como en conexiones lentas, lo que mejora la retención y el posicionamiento en Google.
-            </p>
-
-            <!-- Real-looking Lighthouse Performance Gauge Bar -->
-            <div class="p-4 rounded-xl bg-zinc-950/80 border border-zinc-800/80 grid grid-cols-4 gap-2 text-center">
-              <div>
-                <div class="text-xl font-bold font-mono text-emerald-400">99</div>
-                <div class="text-[10px] text-zinc-400 uppercase tracking-wide">Rendimiento</div>
-              </div>
-              <div>
-                <div class="text-xl font-bold font-mono text-emerald-400">100</div>
-                <div class="text-[10px] text-zinc-400 uppercase tracking-wide">Accesibilidad</div>
-              </div>
-              <div>
-                <div class="text-xl font-bold font-mono text-emerald-400">100</div>
-                <div class="text-[10px] text-zinc-400 uppercase tracking-wide">Prácticas</div>
-              </div>
-              <div>
-                <div class="text-xl font-bold font-mono text-emerald-400">100</div>
-                <div class="text-[10px] text-zinc-400 uppercase tracking-wide">SEO</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-6 mt-6 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400">
-            <span>Caso Ayres Dorados: carga en 0.38s en móviles</span>
-            <span class="font-mono text-zinc-500">Astro • Multi-idioma</span>
-          </div>
-        </div>
-
-        <!-- Bento 2: Operating Systems & Document Generation (5 cols) -->
-        <div class="scroll-reveal stagger-2 md:col-span-5 tech-card tech-card-interactive p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="tech-pill">
-                <FileText className="w-3.5 h-3.5 text-amber-400" />
-                <span>OPERACIONES DIARIAS</span>
-              </span>
-              <span class="text-xs font-mono text-emerald-400">PROBALO EN VIVO</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2">
-              Comprobantes PDF y carga de reservas
-            </h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Herramientas que reemplazan planillas desordenadas: generadores de vouchers en el navegador del cliente y formularios conectados directamente a Google Sheets mediante webhooks.
-            </p>
-
-            <div class="space-y-2">
-              <div class="flex items-center gap-2 text-xs text-zinc-300">
-                <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>El cliente descarga su PDF al instante en su navegador</span>
-              </div>
-              <div class="flex items-center gap-2 text-xs text-zinc-300">
-                <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Datos guardados en tiempo real en tu planilla de Sheets</span>
-              </div>
-              <div class="flex items-center gap-2 text-xs text-zinc-300">
-                <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                <span>Sin costos mensuales de servidores pesados</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-6 mt-6 border-t border-zinc-800/80">
-            <a 
-              href="/sistemas" 
-              class="w-full btn-tactile-secondary btn-snap py-2.5 px-4 flex items-center justify-between text-xs"
-            >
-              <span class="font-semibold text-amber-400">Probar herramientas en vivo</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        <!-- Bento 3: AI & Automation (5 cols) -->
-        <div class="scroll-reveal stagger-3 md:col-span-5 tech-card tech-card-interactive p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="tech-pill">
-                <Bot className="w-3.5 h-3.5 text-amber-400" />
-                <span>AUTOMATIZACIÓN</span>
-              </span>
-              <span class="text-xs font-mono text-zinc-500">LLMS CON ESQUEMA</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white mb-2">
-              IA integrada a tus datos, sin respuestas inventadas
-            </h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-              Conecto modelos de lenguaje (Groq, OpenAI) a las tareas repetitivas de tu negocio, exigiendo respuestas en formato JSON estricto para que la información sea predecible y segura.
-            </p>
-
-            <!-- Technical code schema preview -->
-            <div class="tech-code-box p-3 text-[11px] leading-relaxed">
-              <div class="text-zinc-500 font-mono">// Generador de propuestas y briefs</div>
-              <div><span class="text-amber-400 font-semibold">await</span> ai.generateObject(&#123;</div>
-              <div class="pl-3 text-zinc-300">model: <span class="text-emerald-400">'groq/llama-3.3'</span>,</div>
-              <div class="pl-3 text-zinc-300">schema: z.object(&#123; <span class="text-zinc-400">entregables, plazos, presupuesto</span> &#125;)</div>
-              <div>&#125;);</div>
-            </div>
-          </div>
-
-          <div class="pt-6 mt-6 border-t border-zinc-800/80 text-xs text-zinc-400 flex items-center justify-between">
-            <span>De armar presupuestos en horas a tenerlos en segundos</span>
-            <span class="font-mono text-zinc-500">Esquema tipado</span>
-          </div>
-        </div>
-
-        <!-- Bento 4: Architecture & Zero Tech Debt (7 cols) -->
-        <div class="scroll-reveal stagger-4 md:col-span-7 tech-card tech-card-interactive p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-5">
-              <span class="tech-pill">
-                <Layers className="w-3.5 h-3.5 text-amber-400" />
-                <span>ARQUITECTURA</span>
-              </span>
-              <span class="text-xs font-mono text-zinc-500">PROYECTOS SAAS</span>
-            </div>
-
-            <h3 class="text-2xl font-bold text-white mb-2">
-              Estructura ordenada y código fácil de mantener
-            </h3>
-            <p class="text-sm text-zinc-400 leading-relaxed mb-6">
-              Construyo con <strong>TypeScript</strong> y entornos <strong>Docker</strong> reproducibles. Si el día de mañana tu equipo suma desarrolladores o migra de hosting, el código está ordenado, tipado y documentado para seguir creciendo sin empezar de cero.
-            </p>
-
-            <!-- Tech Pills Bar -->
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">Turborepo</span>
-              <span class="px-3 py-1 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">TypeScript</span>
-              <span class="px-3 py-1 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">Docker</span>
-              <span class="px-3 py-1 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">Tailwind CSS</span>
-              <span class="px-3 py-1 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">PostgreSQL</span>
-              <span class="px-3 py-1 rounded-lg text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300">Next.js / Astro</span>
-            </div>
-          </div>
-
-          <div class="pt-6 mt-6 border-t border-zinc-800/80 flex items-center justify-between text-xs text-zinc-400">
-            <span>Base técnica lista para crecer cuando tu negocio lo necesite</span>
-            <span class="font-mono text-zinc-500">Clean Code</span>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- METHODOLOGY: 4-STAGE TECHNICAL PROTOCOL -->
-  <section id="metodologia" class="py-24 border-t border-zinc-800/80 relative">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16 scroll-reveal">
-        <div class="flex items-center justify-center gap-2 text-xs font-mono text-amber-400 tracking-wider uppercase mb-2">
-          <span>[03 // PASO A PASO]</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-          Cómo trabajamos: avances semanales y entregas claras
-        </h2>
-        <p class="text-zinc-400 text-sm sm:text-base mt-3">
-          Sin términos confusos ni semanas de silencio. Ves el progreso real de tu proyecto desde la primera etapa.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
-        
-        <div class="scroll-reveal stagger-1 tech-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-2xl font-mono font-bold text-amber-400/80 mb-3">01</div>
-            <h3 class="text-base font-bold text-white mb-2">Objetivo y alcance</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Conversamos qué necesitás resolver, definimos la lista de funcionalidades y acordamos plazos y costo antes de arrancar.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">Etapa 1 • Definición clara</div>
-        </div>
-
-        <div class="scroll-reveal stagger-2 tech-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-2xl font-mono font-bold text-amber-400/80 mb-3">02</div>
-            <h3 class="text-base font-bold text-white mb-2">Primer prototipo funcional</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Levanto la estructura base y un link en vivo para que puedas probar la navegación y el flujo inicial desde el navegador.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">Etapa 2 • Demo navegable</div>
-        </div>
-
-        <div class="scroll-reveal stagger-3 tech-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-2xl font-mono font-bold text-amber-400/80 mb-3">03</div>
-            <h3 class="text-base font-bold text-white mb-2">Desarrollo y ajustes</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Programo las funciones completas, afinamos detalles de diseño e integramos formularios o sistemas externos.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">Etapa 3 • Avance continuo</div>
-        </div>
-
-        <div class="scroll-reveal stagger-4 tech-card p-6 flex flex-col justify-between">
-          <div>
-            <div class="text-2xl font-mono font-bold text-amber-400/80 mb-3">04</div>
-            <h3 class="text-base font-bold text-white mb-2">Pruebas y puesta en marcha</h3>
-            <p class="text-xs text-zinc-400 leading-relaxed">
-              Revisamos velocidad, adaptabilidad en celulares, configuramos tu dominio y te entrego accesos y documentación.
-            </p>
-          </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800/80 text-[11px] font-mono text-zinc-500">Etapa 4 • Publicación online</div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ABOUT THE FOUNDER / TEAM SECTION -->
-  <section id="sobre-mi" class="py-24 border-t border-zinc-800/80 bg-[#06070a] relative">
-    <div class="max-w-6xl mx-auto px-6">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4 scroll-reveal">
-        <div>
-          <div class="flex items-center gap-2 text-xs font-mono text-amber-400 tracking-wider uppercase mb-2">
-            <span>[04 // QUIÉN ESTÁ DETRÁS]</span>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Trato directo, de desarrollador a cliente
-          </h2>
-        </div>
-        <p class="text-zinc-400 text-sm max-w-md">
-          En Simplicity Software no hay cuentas intermediarias ni ejecutivos de ventas. Hablás con la persona que diseña, programa y sube tu proyecto.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        
-        <!-- Profile Column -->
-        <div class="lg:col-span-5 flex flex-col items-center scroll-reveal stagger-1">
-          <div class="w-full max-w-sm rounded-2xl tech-card p-3 shadow-2xl group">
-            
-            <!-- Profile Image Frame -->
-            <div class="relative rounded-xl overflow-hidden aspect-[4/5] bg-zinc-950 border border-zinc-800/80">
-              <img 
-                src="/images/juani.jpg" 
-                alt="Juan Ignacio Centeno - Creador de Simplicity Software" 
-                class="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent opacity-85"></div>
-              
-              <!-- Floating Live Status -->
-              <div class="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono bg-zinc-950/90 backdrop-blur-md border border-zinc-800 text-zinc-200">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span>DISPONIBLE • 2026</span>
-              </div>
-
-              <!-- Identity Overlay -->
-              <div class="absolute bottom-4 left-4 right-4 text-left">
-                <h3 class="text-xl font-bold text-white tracking-tight">Juan Ignacio Centeno</h3>
-                <p class="text-xs font-mono font-semibold text-amber-400">Desarrollo Full Stack & UI/UX</p>
-                <div class="mt-2 flex items-center gap-2.5 text-[11px] font-mono text-zinc-400">
-                  <span class="flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-zinc-500" />
-                    Buenos Aires, Argentina
-                  </span>
-                  <span>•</span>
-                  <span>Programando desde 2022</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Quick Direct Access Links -->
-            <div class="mt-3 p-2.5 rounded-xl bg-zinc-950/80 border border-zinc-800/80 flex items-center justify-between text-xs">
-              <a 
-                href="https://github.com/juanicenteno" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 font-mono text-zinc-400 hover:text-amber-400 transition-colors"
-              >
-                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                </svg>
-                <span>github.com/juanicenteno</span>
-                <ExternalLink className="w-3 h-3 text-zinc-600" />
-              </a>
-              <span class="text-zinc-800">|</span>
-              <a 
-                href="mailto:juanignaciocenteno5@gmail.com" 
-                class="inline-flex items-center gap-1 font-mono text-zinc-400 hover:text-amber-400 transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                <span>Email personal</span>
-              </a>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Biography & Engineering Philosophy -->
-        <div class="lg:col-span-7 flex flex-col gap-6 text-left scroll-reveal stagger-2">
-          
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-zinc-900 border border-zinc-800 text-amber-300 max-w-fit">
-            <GraduationCap className="w-3.5 h-3.5 text-amber-400" />
-            <span>Estudiante UTN • Programación Informática</span>
-          </div>
-
-          <h3 class="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
-            "Me enfoco en que la web sea rápida, se entienda bien y funcione sin fallas en el día a día."
-          </h3>
-
-          <div class="space-y-4 text-sm text-zinc-300 leading-relaxed font-normal">
-            <p>
-              Empecé en 2022 y desde entonces desarrollo sitios y herramientas para negocios reales en rubros como hotelería, gastronomía y turismo.
-            </p>
-            <p>
-              Vengo del mundo de la <strong>comunicación digital y el diseño UX/UI</strong>. Esa base me ayuda a no quedarme solo en el código: pienso en cómo ve tu cliente la página, qué tan fácil es comprar o reservar, y cómo evitar que abandone porque el sitio tarda en cargar.
-            </p>
-            <p>
-              Actualmente estudio la <strong class="text-white">Tecnicatura Universitaria en Programación en la UTN</strong>, lo que me permite sumar fundamentos sólidos de algoritmos y arquitectura a los proyectos prácticos que entrego.
-            </p>
-          </div>
-
-          <!-- 4 Pillars Grid -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800/80 tech-card-interactive">
-              <div class="flex items-center gap-2 text-white font-semibold text-xs mb-1">
-                <ShieldCheck className="w-4 h-4 text-amber-400" />
-                <span>Contacto directo</span>
-              </div>
-              <p class="text-[11px] text-zinc-400 leading-normal">
-                Cualquier duda o cambio lo hablás directamente conmigo, por WhatsApp o llamada.
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800/80 tech-card-interactive">
-              <div class="flex items-center gap-2 text-white font-semibold text-xs mb-1">
-                <Code2 className="w-4 h-4 text-amber-400" />
-                <span>Tecnología actual</span>
-              </div>
-              <p class="text-[11px] text-zinc-400 leading-normal">
-                Uso Astro, Next.js y React. Sitios livianos, sin dependencias pesadas ni plantillas viejas.
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800/80 tech-card-interactive">
-              <div class="flex items-center gap-2 text-white font-semibold text-xs mb-1">
-                <Layers className="w-4 h-4 text-amber-400" />
-                <span>Herramientas prácticas</span>
-              </div>
-              <p class="text-[11px] text-zinc-400 leading-normal">
-                Generadores de comprobantes en PDF, planillas de Google automáticas y reservas en línea.
-              </p>
-            </div>
-
-            <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800/80 tech-card-interactive">
-              <div class="flex items-center gap-2 text-white font-semibold text-xs mb-1">
-                <Bot className="w-4 h-4 text-amber-400" />
-                <span>Automatización con IA</span>
-              </div>
-              <p class="text-[11px] text-zinc-400 leading-normal">
-                IA aplicada a tareas concretas para ahorrar horas de trabajo manual repetitivo.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- DIRECT CONTACT TERMINAL SECTION -->
-  <section id="contacto" class="py-24 border-t border-zinc-800/80 relative">
-    <div class="max-w-5xl mx-auto px-6">
-      
-      <div class="scroll-reveal rounded-2xl p-7 sm:p-10 tech-card relative overflow-hidden shadow-2xl">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          <!-- Left Column: Context & Direct Fast Channels -->
-          <div class="lg:col-span-5 flex flex-col justify-between h-full">
-            <div>
-              <div class="flex items-center gap-2 text-xs font-mono text-amber-400 tracking-wider uppercase mb-2">
-                <span>[05 // CONTACTO DIRECTO]</span>
-              </div>
-              
-              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
-                ¿Tenés una idea o querés renovar tu web?
-              </h2>
-              
-              <p class="text-zinc-400 text-xs sm:text-sm mt-3 leading-relaxed">
-                Escribime contándome qué necesitás resolver. Te respondo personalmente con una opinión sincera sobre factibilidad, plazos y costos.
-              </p>
-
-              <!-- Direct channels -->
-              <div class="mt-6 flex flex-col gap-2.5">
-                <a 
-                  href="https://wa.me/?text=Hola%20Juan,%20quisiera%20hacerte%20una%20consulta%20por%20un%20proyecto" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  class="btn-tactile-primary btn-snap px-4 py-2.5 flex items-center justify-between text-xs"
-                >
-                  <div class="flex items-center gap-2">
-                    <MessageSquare className="w-4 h-4" />
-                    <span>WhatsApp directo</span>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-
-                <a 
-                  href="mailto:contacto@simplicitysoftware.dev" 
-                  class="btn-tactile-secondary btn-snap px-4 py-2.5 flex items-center justify-between text-xs"
-                >
-                  <div class="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-zinc-400" />
-                    <span>contacto@simplicitysoftware.dev</span>
-                  </div>
-                  <ArrowRight className="w-3.5 h-3.5 text-zinc-600" />
-                </a>
-              </div>
-            </div>
-
-            <!-- Response SLA badge -->
-            <div class="mt-8 pt-5 border-t border-zinc-800/80 flex items-center gap-2.5 text-[11px] font-mono text-zinc-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Respuesta habitual: menos de 24 horas hábiles</span>
-            </div>
-          </div>
-
-          <!-- Right Column: Interactive Web3Forms Form -->
-          <div class="lg:col-span-7 bg-[#090b10] border border-zinc-800/80 rounded-xl p-5 sm:p-7 shadow-inner">
-            <div class="flex items-center justify-between mb-5 pb-3 border-b border-zinc-800/80 text-[11px] font-mono text-zinc-400">
-              <span class="flex items-center gap-1.5 text-amber-300">
-                <Terminal className="w-3.5 h-3.5 text-amber-400" />
-                <span>FORMULARIO DE CONTACTO</span>
-              </span>
-              <span class="text-zinc-600">WEB3FORMS API</span>
-            </div>
-
-            <ContactForm client:load />
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
 </Layout>

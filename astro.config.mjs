@@ -6,14 +6,10 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  // PENDIENTE: dominio de producción (ej. 'https://tudominio.com'). Activa canonical y URL completa de la imagen al compartir.
+  site: 'https://simplicitysoftware.site',
   vite: {
     plugins: [tailwindcss()],
-    optimizeDeps: {
-      include: ['@react-pdf/renderer', 'buffer']
-    },
-    define: {
-      global: 'globalThis'
-    }
   },
   server: { port: 4322 },
   integrations: [react()]

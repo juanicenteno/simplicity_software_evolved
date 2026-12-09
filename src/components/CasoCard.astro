@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import { Check, ArrowUpRight } from 'lucide-react';
+import type { Caso } from '../data/casos';
+
+interface Props {
+  caso: Caso;
+}
+
+const { caso } = Astro.props;
+const img = caso.imagenes[0];
+const esExterno = caso.link?.href.startsWith('http');
+---
+
+<article class="tarjeta flex flex-col overflow-hidden">
+  <div class="relative border-b border-linea bg-arena-50">
+    <Image
+      src={img.src}
+      alt={img.alt}
+      widths={[480, 720]}
+      sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+      class="block h-auto w-full"
+    />
+    {caso.estado && (
+      <span class="absolute top-3 left-3 rounded-full bg-arena-700 px-3 py-1 text-xs font-semibold text-white">
+        En desarrollo
+      </span>
+    )}
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="text-sm font-semibold text-arena-700">{caso.queEs}</p>
+    <h3 class="mt-1 text-xl font-semibold text-tinta">{caso.cliente}</h3>
+    {caso.lugar && <p class="text-sm text-tinta-suave">{caso.lugar}</p>}
+    <p class="mt-3 text-[0.95rem] leading-relaxed text-tinta-suave">{caso.problema}</p>
+    <ul class="mt-4 space-y-2">
+      {caso.solucion.map((item) => (
+        <li class="flex gap-2 text-sm leading-snug text-tinta">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-pino-500" aria-hidden="true" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+    {caso.link && (
+      <a
+        href={caso.link.href}
+        target={esExterno ? '_blank' : undefined}
+        rel={esExterno ? 'noopener noreferrer' : undefined}
+        class="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-pino-700 hover:text-pino-900"
+      >
+        {caso.link.label}
+        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+    )}
+  </div>
+</article>
